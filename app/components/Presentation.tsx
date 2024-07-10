@@ -29,7 +29,7 @@ const Presentation = () => {
           month: 'long',
           year: 'numeric',
           day: 'numeric'
-        }).format(new Date(2022, 0, 26))}
+        }).format(new Date(2024, 6, 10))}
       </p>
     </main>
   )
