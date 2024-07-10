@@ -10,8 +10,8 @@ const StructureAndMethod = () => {
         <article>
           <h2 className='long'>Planificación y Diseño del Sistema</h2>
           <p>
-            El primer paso será definir las características que "
-            <i>DoorCloud</i>" debe tener:
+            El primer paso será definir las características que &quot;
+            <i>DoorCloud</i>&quot; debe tener:
           </p>
           <ol>
             <li>
@@ -23,21 +23,21 @@ const StructureAndMethod = () => {
               caso: nombre y número de celular en una base de datos. Así mismo,
               esta base de datos debe contar con un identificador único que
               permita identificar a los usuarios; este identificador se llamará
-              "<i>id</i>".
+              &quot;<i>id</i>&quot;.
             </li>
             <li>
-              Tomar fotos con una cámara web cada vez que se "toque un timbre";
+              Tomar fotos con una cámara web cada vez que se &quot;toque un timbre&quot;;
               es decir, accione un mecanismo mecánico; por ejemplo: presionar un
               botón o se acciona un interruptor.
             </li>
             <li>
-              Enviar esta foto y el "<i>id</i>" del usuario mediante el
-              protocolo MQTT a un "broker" MQTT, usando un tópico determinado;
-              por ejemplo: "<i>DoorCloud/photo</i>".
+              Enviar esta foto y el &quot;<i>id</i>&quot; del usuario mediante el
+              protocolo MQTT a un &quot;broker&quot; MQTT, usando un tópico determinado;
+              por ejemplo: &quot;<i>DoorCloud/photo</i>&quot;.
             </li>
             <li>
-              Escuchar a los mensajes publicados en el tópico "
-              <i>DoorCloud/photo</i>" y recolectar la foto y el "<i>id</i>" del
+              Escuchar a los mensajes publicados en el tópico &quot;
+              <i>DoorCloud/photo</i>&quot; y recolectar la foto y el &quot;<i>id</i>&quot; del
               usuario.
             </li>
             <li>
@@ -78,7 +78,7 @@ const StructureAndMethod = () => {
               ]}
             />
             <figcaption>
-              Diagrama de arquitectura del sistema <i>"DoorCloud"</i>.
+              Diagrama de arquitectura del sistema <i>&quot;DoorCloud&quot;</i>.
             </figcaption>
           </figure>
         </article>
@@ -213,7 +213,7 @@ const StructureAndMethod = () => {
               png, la transformará en base64 y la enviará a nuestro{' '}
               <i>broker</i> MQTT junto con otra metadata necesaria para el
               procesamiento de la imagen. Este mensaje será enviado a través del
-              tópico "<i>DoorCloud/photo</i>". Podemos representar el flujo
+              tópico &quot;<i>DoorCloud/photo</i>&quot;. Podemos representar el flujo
               explicado con el siguiente diagrama:
             </p>
             <figure>
@@ -231,7 +231,7 @@ const StructureAndMethod = () => {
                 ]}
               />
               <figcaption>
-                Diagrama de Flujo de la función "<i>sendPicture</i>".
+                Diagrama de Flujo de la función &quot;<i>sendPicture</i>&quot;.
               </figcaption>
             </figure>
           </article>
@@ -336,7 +336,7 @@ const StructureAndMethod = () => {
               ]}
             />
             <figcaption>
-              Diagrama E/R básico de la tabla "<i>users</i>".
+              Diagrama E/R básico de la tabla &quot;<i>users</i>&quot;.
             </figcaption>
           </figure>
           <p>
@@ -431,7 +431,7 @@ const StructureAndMethod = () => {
                   ]}
                 />
                 <figcaption>
-                  Creación del "<i>bucket</i>" "<i>photos</i>" en Supabase.
+                  Creación del &quot;<i>bucket</i>&quot; &quot;<i>photos</i>&quot; en Supabase.
                 </figcaption>
               </figure>
             </li>
@@ -521,7 +521,7 @@ const StructureAndMethod = () => {
               ]}
             />
             <figcaption>
-              "<i>Templates</i>" de mensajes en Twilio.
+              &quot;<i>Templates</i>&quot; de mensajes en Twilio.
             </figcaption>
           </figure>
           <p>

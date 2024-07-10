@@ -71,10 +71,6 @@ export const meta: MetaFunction = () => ([
   {
     property: 'twitter:description',
     content: 'Seminario de Tesis II: Reconocimiento de Rostros en Tiempo Real y Comunicación usando protocolos IoT',
-  },
-  {
-    property: 'google-site-verification',
-    content: 'YqTKhEaCZ570ZBFrWBJmMdNCq_q5pFNKVHDKwud4qdA'
   }
 ])
 
