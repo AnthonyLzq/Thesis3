@@ -3,7 +3,7 @@ import { Image } from '@udisc/remix-image'
 const Presentation = () => {
   return (
     <main className='presentation'>
-      <p className='presentation'>Seminario de Tesis I:</p>
+      <p className='presentation'>Seminario de Tesis II:</p>
       <h1>
         Reconocimiento de Rostros en Tiempo Real y Comunicación usando
         protocolos IoT

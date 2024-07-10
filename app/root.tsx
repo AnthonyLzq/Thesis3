@@ -5,7 +5,7 @@ import {
   Scripts,
   ScrollRestoration,
 } from "@remix-run/react";
-import { LinksFunction } from "@remix-run/node";
+import { LinksFunction, MetaFunction } from "@remix-run/node";
 
 import remixImageStyles from '@udisc/remix-image/remix-image.css?url'
 import swiperBundle from 'swiper/swiper-bundle.css?url'
@@ -57,12 +57,45 @@ export const links: LinksFunction = () => [
   { rel: 'stylesheet', href: NunitoSans700 }
 ]
 
-export function Layout({ children }: { children: React.ReactNode }) {
+export const meta: MetaFunction = () => {
+  return [
+    {
+      property: 'keywords',
+      content: 'Tesis, Seminario, IoT, Reconocimiento Facial, MQTT, Thesis, Seminar, Facial Recognition',
+    },
+    {
+      title: 'Tesis II - Anthony Luzquiños',
+    },
+    {
+      property: 'description',
+      content: 'Seminario de Tesis II: Reconocimiento de Rostros en Tiempo Real y Comunicación usando protocolos IoT',
+    },
+    { property: 'og:type', content: 'website' },
+    { property: 'og:url', content: 'https://thesis2.anthonylzq.dev' },
+    { property: 'og:title', content: 'Tesis II' },
+    {
+      property: 'og:description',
+      content: 'Seminario de Tesis II: Reconocimiento de Rostros en Tiempo Real y Comunicación usando protocolos IoT',
+    },
+    { property: 'og:locale', content: 'es_ES' },
+    { property: 'twitter:card', content: 'summary_large_image' },
+    { property: 'twitter:creator', content: '@AnthonyLzq' },
+    { property: 'twitter:url', content: 'https://thesis2.anthonylzq.dev' },
+    { property: 'twitter:title', content: 'Tesis II - Anthony Luzquiños' },
+    {
+      property: 'twitter:description',
+      content: 'Seminario de Tesis II: Reconocimiento de Rostros en Tiempo Real y Comunicación usando protocolos IoT',
+    }
+  ]
+}
+
+const Document = ({ children, title }: { children: React.ReactNode, title?: string }) => {
   return (
     <html lang="en">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {title ? <title>{title}</title> : null}
         <Meta />
         <Links />
       </head>
@@ -76,5 +109,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-  return <Outlet />;
+  return (
+    <Document>
+      <Outlet />
+    </Document>
+  )
 }
