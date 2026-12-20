@@ -3,18 +3,33 @@ import { resolve } from 'node:path'
 
 import { json } from '@remix-run/node'
 
+import criterioIncluido from '../datos/esperados/criterio_DA4.csv?raw'
+import medianasIncluidas from '../datos/esperados/medianas.csv?raw'
+import histogramaIncluido from '../datos/esperados/recorrido_C_histograma.csv?raw'
+
 import type { Campana, Version } from '~/utils'
 
-// Carpeta con las tablas de la campaña comparativa. Por omisión son las de valores
-// esperados del repositorio de la tesis, las mismas que lee la presentación en Typst.
-// Cuando la campaña esté medida, basta con apuntar TABLAS a la carpeta de las tablas reales.
-const carpetaPorOmision = '../../research/campana-comparativa/esperados/tablas'
+// Tablas de la campaña comparativa. Las de datos/esperados/ son copias de las de valores
+// esperados del repositorio de la tesis y van dentro de la compilación del servidor, así que
+// la presentación no lee archivos al cargar la página y funciona en cualquier despliegue.
+// Para usar otras tablas sin recompilar, se indica su carpeta en TABLAS.
+const incluidas: Record<string, string> = {
+  'medianas.csv': medianasIncluidas,
+  'criterio_DA4.csv': criterioIncluido,
+  'recorrido_C_histograma.csv': histogramaIncluido
+}
 
-const carpeta = () => resolve(process.cwd(), process.env.TABLAS ?? carpetaPorOmision)
+const leerTexto = async (archivo: string) => {
+  const carpeta = process.env.TABLAS
+
+  if (carpeta) return readFile(resolve(process.cwd(), carpeta, archivo), 'utf8')
+
+  return incluidas[archivo]
+}
 
 // Lector de CSV sencillo: admite campos entre comillas con comas o comillas dobladas dentro.
 const leerCsv = async (archivo: string) => {
-  const texto = await readFile(resolve(carpeta(), archivo), 'utf8')
+  const texto = await leerTexto(archivo)
   const filas: string[][] = []
 
   for (const linea of texto.split(/\r?\n/)) {

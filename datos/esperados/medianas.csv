@@ -1,0 +1,35 @@
+Parte,Variable,Mediana 2023,Mediana 2026,Diferencia (2026 - 2023),Cociente (2026 / 2023)
+A,Captura,1.400 s,1.392 s,-0.008 s,0.994
+R,Captura,1.396 s,1.397 s,0.001 s,1.001
+R,Envío,1.607 s,1.588 s,-0.019 s,0.988
+R,Tránsito (sin corregir),2.375 s,1.827 s,-0.548 s,0.769
+R,Tránsito (corregido),2.384 s,1.833 s,-0.552 s,0.769
+R,Publicación,0.207 s,0.187 s,-0.020 s,0.906
+R,Intervalo entre envío y recepción (sin corregir),0.760 s,0.229 s,-0.531 s,0.301
+R,Intervalo entre envío y recepción (corregido),0.770 s,0.235 s,-0.535 s,0.305
+B,Publicación,0.206 s,0.186 s,-0.020 s,0.903
+B,Intervalo entre envío y recepción (sin corregir),0.755 s,0.220 s,-0.535 s,0.291
+B,Intervalo entre envío y recepción (corregido),0.764 s,0.225 s,-0.538 s,0.295
+B,Preparación de la búsqueda,0.410 s,0.028 s,-0.382 s,0.068
+B,Búsqueda,2.487 s,0.410 s,-2.077 s,0.165
+B,Preparación del aviso,0.501 s,0.039 s,-0.462 s,0.078
+B,Aviso,0.787 s,0.782 s,-0.005 s,0.994
+B,Cierre en el servidor,0.004 s,0.002 s,-0.002 s,0.500
+B,Retorno del resultado (sin corregir),0.303 s,0.090 s,-0.213 s,0.297
+B,Retorno del resultado (corregido),0.295 s,0.085 s,-0.210 s,0.288
+B,Estancia en el servidor,2.962 s,0.445 s,-2.517 s,0.150
+B,Recorrido con un solo reloj,4.290 s,0.940 s,-3.350 s,0.219
+C,Arranque del cliente,2.204 s,2.125 s,-0.079 s,0.964
+C,Captura,1.440 s,1.423 s,-0.017 s,0.988
+C,Publicación,0.203 s,0.194 s,-0.010 s,0.953
+C,Intervalo entre envío y recepción (sin corregir),0.763 s,0.236 s,-0.527 s,0.309
+C,Intervalo entre envío y recepción (corregido),0.770 s,0.239 s,-0.530 s,0.311
+C,Preparación de la búsqueda,0.401 s,0.029 s,-0.372 s,0.072
+C,Búsqueda,2.436 s,0.100 s,-2.336 s,0.041
+C,Preparación del aviso,0.571 s,0.039 s,-0.532 s,0.068
+C,Aviso,0.793 s,0.764 s,-0.029 s,0.963
+C,Cierre en el servidor,0.004 s,0.002 s,-0.002 s,0.500
+C,Retorno del resultado (sin corregir),0.299 s,0.087 s,-0.213 s,0.289
+C,Retorno del resultado (corregido),0.289 s,0.082 s,-0.207 s,0.285
+C,Estancia en el servidor,4.352 s,0.967 s,-3.385 s,0.222
+C,Recorrido con un solo reloj,9.534 s,5.166 s,-4.368 s,0.542

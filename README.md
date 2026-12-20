@@ -24,7 +24,16 @@ Durante la presentación conviene usar la pantalla completa del navegador (F11).
 
 ## Datos de la campaña comparativa
 
-Las diapositivas 16, 17 y 20 leen sus cifras de las tablas de la campaña al cargar la página (`app/datos.server.ts`): `medianas.csv`, `criterio_DA4.csv` y `recorrido_C_histograma.csv`. Por omisión son las de valores esperados, en `../../research/campana-comparativa/esperados/tablas`, las mismas que lee la versión en Typst. Para usar otras tablas, se indica su carpeta en `TABLAS`:
+Las diapositivas 16, 17 y 20 sacan sus cifras de tres tablas de la campaña: `medianas.csv`, `criterio_DA4.csv` y `recorrido_C_histograma.csv`. Las que usa son las de `datos/esperados/`, copias de las de valores esperados del repositorio de la tesis (`research/campana-comparativa/esperados/tablas`), las mismas que lee la versión en Typst. Van dentro de la compilación del servidor (`app/datos.server.ts`), así que la presentación no depende de ninguna carpeta externa al desplegarse.
+
+Si cambian las tablas de la tesis, se vuelven a copiar y se recompila:
+
+```sh
+cp ../../research/campana-comparativa/esperados/tablas/{medianas,criterio_DA4,recorrido_C_histograma}.csv datos/esperados/
+pnpm build
+```
+
+Para probar otras tablas sin recompilar, se indica su carpeta en `TABLAS`:
 
 ```sh
 TABLAS=/ruta/a/las/tablas pnpm start
