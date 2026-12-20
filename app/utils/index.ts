@@ -1,1 +1,2 @@
-export * from './fetchData'
+export * from './campana'
+export * from './formato'

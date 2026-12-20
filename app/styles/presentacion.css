@@ -1,0 +1,445 @@
+/* Plantilla de la Facultad de Ciencias (UNI), igual a presentacion/plantilla-uni.typ.
+   La diapositiva mide 13.333 × 7.5 pulgadas (960 × 540 pt). Todas las medidas se expresan
+   en esas unidades con --pt y --in, relativas al ancho de la diapositiva, de modo que se ve
+   igual en cualquier pantalla y al imprimir. */
+
+:root {
+  --granate: #660033;
+  --tinta: #1a1a1a;
+  --tinta-suave: #5a5a5a;
+  --rejilla: #d9d9d9;
+  --fondo-suave: #f7f0f3;
+  --azul-esperado: #1f5fbf;
+  --gris-terceros: #8c8c8c;
+  --fuente-texto: Arial, 'Liberation Sans', Helvetica, sans-serif;
+  --fuente-titulo: Calibri, Carlito, Arial, 'Liberation Sans', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #d4d4d4;
+  color: var(--tinta);
+  font-family: var(--fuente-texto);
+}
+
+/* ---------------------------------------------------------------- presentación */
+
+.presentacion {
+  width: 100%;
+  height: 100%;
+}
+
+.presentacion .swiper-slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------------------------------------------------------------- diapositiva */
+
+.diapositiva {
+  position: relative;
+  flex: none;
+  width: min(100vw, calc(100vh * 13.333 / 7.5));
+  aspect-ratio: 13.333 / 7.5;
+  container-type: inline-size;
+  overflow: hidden;
+  background: #fff;
+  text-align: left;
+}
+
+.lienzo {
+  --pt: calc(100cqw / 960);
+  --in: calc(100cqw / 13.333);
+  --entre: 0.25em;
+  position: absolute;
+  inset: 0;
+  font-size: calc(20 * var(--pt));
+  line-height: 1.22;
+}
+
+.lienzo p,
+.lienzo h1,
+.lienzo h2 {
+  margin: 0;
+}
+
+.escudo {
+  position: absolute;
+  left: calc(0.75 * var(--in));
+  top: calc(0.3 * var(--in));
+  height: calc(0.86 * var(--in));
+}
+
+.cabecera {
+  position: absolute;
+  right: calc(0.75 * var(--in));
+  top: calc(0.23 * var(--in));
+  width: calc(10.8 * var(--in));
+  height: calc(1 * var(--in));
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.titulo {
+  max-width: calc(9.75 * var(--in));
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--granate);
+  font-weight: bold;
+  line-height: 1.15;
+}
+
+.cuerpo {
+  position: absolute;
+  top: calc(1.95 * var(--in));
+  bottom: calc(0.62 * var(--in));
+  left: calc(0.75 * var(--in));
+  right: calc(0.75 * var(--in));
+}
+
+.cuerpo-centrado {
+  position: absolute;
+  top: calc(1.6 * var(--in));
+  bottom: calc(0.9 * var(--in));
+  left: calc(1 * var(--in));
+  right: calc(1 * var(--in));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.franja {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(7.226 * var(--in));
+  height: calc(0.314 * var(--in));
+  padding-right: calc(0.75 * var(--in));
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  background: var(--granate);
+  color: #fff;
+  font-size: calc(12 * var(--pt));
+}
+
+/* ---------------------------------------------------------------- portada */
+
+.portada {
+  text-align: center;
+}
+
+.escudo-portada {
+  position: absolute;
+  left: calc(0.75 * var(--in));
+  top: calc(1.2 * var(--in));
+  height: calc(1.2 * var(--in));
+}
+
+.portada-universidad {
+  position: absolute;
+  left: calc(2.09 * var(--in));
+  top: calc(0.99 * var(--in));
+  width: calc(10 * var(--in));
+  height: calc(1.62 * var(--in));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portada-universidad h1 {
+  font-family: var(--fuente-titulo);
+  font-size: calc(48 * var(--pt));
+  font-weight: bold;
+  line-height: 1.07;
+}
+
+.portada-facultad {
+  position: absolute;
+  left: calc(3.55 * var(--in));
+  top: calc(2.92 * var(--in));
+  width: calc(6.67 * var(--in));
+  height: calc(0.71 * var(--in));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--granate);
+  font-size: calc(36 * var(--pt));
+  font-weight: bold;
+}
+
+.portada-titulo {
+  position: absolute;
+  left: calc(1.89 * var(--in));
+  top: calc(3.78 * var(--in));
+  width: calc(10 * var(--in));
+  font-size: calc(20 * var(--pt));
+  font-weight: bold;
+  line-height: 1.17;
+}
+
+.portada-personas {
+  position: absolute;
+  left: calc(1.89 * var(--in));
+  top: calc(5.28 * var(--in));
+  width: calc(10 * var(--in));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: calc(0.4 * var(--in));
+  font-size: calc(18 * var(--pt));
+}
+
+.portada-grado {
+  display: inline-block;
+  line-height: 1.2;
+  color: var(--tinta-suave);
+  font-size: calc(13 * var(--pt));
+}
+
+.portada-fecha {
+  position: absolute;
+  left: calc(2.09 * var(--in));
+  top: calc(6.51 * var(--in));
+  width: calc(10 * var(--in));
+  height: calc(0.62 * var(--in));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(20 * var(--pt));
+}
+
+/* ---------------------------------------------------------------- composición */
+
+.columnas {
+  display: grid;
+  align-items: start;
+}
+
+.bloque {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  min-width: 0;
+}
+
+/* ---------------------------------------------------------------- listas */
+
+.lienzo ul,
+.lienzo ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lienzo li {
+  position: relative;
+}
+
+.lienzo li + li,
+.lienzo li > ul {
+  margin-top: var(--entre);
+}
+
+.lienzo ul > li {
+  padding-left: 0.95em;
+}
+
+.lienzo ul > li::before {
+  content: '▪';
+  position: absolute;
+  left: 0.1em;
+  color: var(--granate);
+}
+
+.lienzo ul ul > li::before {
+  content: '–';
+}
+
+.lienzo ol {
+  counter-reset: elemento;
+}
+
+.lienzo ol > li {
+  padding-left: 1.45em;
+  counter-increment: elemento;
+}
+
+.lienzo ol > li::before {
+  content: counter(elemento) '.';
+  position: absolute;
+  left: 0.1em;
+  color: var(--granate);
+  font-weight: bold;
+}
+
+/* ---------------------------------------------------------------- componentes */
+
+.suave {
+  color: var(--tinta-suave);
+}
+
+.granate-negrita {
+  color: var(--granate);
+  font-weight: bold;
+}
+
+.nota {
+  position: absolute;
+  left: 0;
+  bottom: calc(-0.2 * var(--in));
+  color: var(--tinta-suave);
+  font-size: calc(12 * var(--pt));
+}
+
+.tarjeta {
+  padding: calc(14 * var(--pt));
+  border-radius: calc(6 * var(--pt));
+  background: var(--fondo-suave);
+}
+
+.tarjeta-titulo {
+  margin-bottom: 0.15em !important;
+  color: var(--granate);
+  font-weight: bold;
+}
+
+.cifra-valor {
+  font-weight: bold;
+  line-height: 1.1;
+}
+
+.cifra-etiqueta {
+  color: var(--tinta-suave);
+  font-size: calc(14 * var(--pt));
+}
+
+.cifras {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: calc(0.2 * var(--in));
+  row-gap: calc(0.16 * var(--in));
+}
+
+.tabla {
+  border-collapse: collapse;
+  font-size: calc(16 * var(--pt));
+}
+
+.tabla th {
+  background: var(--granate);
+  color: #fff;
+  font-weight: bold;
+}
+
+.tabla th,
+.tabla td {
+  /* 3 pt arriba y abajo dan la misma altura de fila que en Typst, que no cuenta el interlineado */
+  padding: calc(3 * var(--pt)) calc(8 * var(--pt));
+  vertical-align: top;
+}
+
+.tabla td {
+  border-bottom: calc(0.75 * var(--pt)) solid var(--rejilla);
+}
+
+.tabla tr.resaltada td {
+  background: var(--fondo-suave);
+}
+
+.muestra {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+}
+
+.muestra-color {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  border-radius: calc(2 * var(--pt));
+}
+
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 1em;
+}
+
+sup {
+  font-size: 0.65em;
+  line-height: 0;
+}
+
+/* ---------------------------------------------------------------- valores esperados */
+
+.esperado {
+  color: var(--azul-esperado);
+}
+
+.grafico-esperado {
+  position: relative;
+  align-self: flex-start;
+  padding: calc(6 * var(--pt));
+  border: calc(1.5 * var(--pt)) dashed var(--azul-esperado);
+  border-radius: calc(4 * var(--pt));
+}
+
+.grafico-esperado-etiqueta {
+  position: absolute;
+  right: calc(6 * var(--pt));
+  bottom: calc(-17 * var(--pt));
+  color: var(--azul-esperado);
+  font-size: calc(11 * var(--pt));
+}
+
+/* ---------------------------------------------------------------- todas las diapositivas */
+
+.todas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 0;
+}
+
+.todas .diapositiva {
+  width: min(96vw, 1280px);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.2);
+}
+
+@media print {
+  @page {
+    size: 13.333in 7.5in;
+    margin: 0;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .todas {
+    display: block;
+    padding: 0;
+  }
+
+  .todas .diapositiva {
+    width: 13.333in;
+    box-shadow: none;
+    break-after: page;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
