@@ -1,0 +1,3 @@
+Versión,Eventos,Con resultado,Sin resultado,En 10 s o menos,Proporción,Proporción con resultado,P95,Cumple
+2023,60,60,0,45,0.750,0.750,10.525 s,no
+2026,60,60,0,60,1.000,1.000,5.842 s,sí
