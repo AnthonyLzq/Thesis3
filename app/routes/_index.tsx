@@ -1,64 +1,35 @@
-import type { LoaderFunction } from '@remix-run/node'
+import type { LoaderFunctionArgs } from '@remix-run/node'
 import { useLoaderData } from '@remix-run/react'
-import { Keyboard, Pagination } from 'swiper/modules'
+import { HashNavigation, Keyboard } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
 
-import {
-  ConclusionsAndFutureWork,
-  Content,
-  IntroductionAndObjectives,
-  Presentation,
-  PreviousKnowledge,
-  References,
-  Results,
-  StructureAndMethod
-} from '~/components'
-import { type Data, fetchData } from '~/utils'
+import { cargarPresentacion } from '~/datos.server'
+import { diapositivas } from '~/diapositivas'
+import { ContextoPresentacion, type DatosPresentacion } from '~/utils'
 
-export const loader: LoaderFunction = async () => {
-  return fetchData()
-}
+export const loader = ({ request }: LoaderFunctionArgs) => cargarPresentacion(request)
 
+// Presentación: una diapositiva por pantalla. Se avanza con las flechas del teclado, y la
+// dirección lleva el número de la diapositiva (/#16), de modo que al recargar no se pierde.
 const App = () => {
-  const data = useLoaderData<Data>()
+  const datos = useLoaderData<DatosPresentacion>()
 
   return (
-    <Swiper
-      spaceBetween={30}
-      pagination={{
-        clickable: true
-      }}
-      keyboard={{
-        enabled: true
-      }}
-      modules={[Keyboard, Pagination]}
-      className='mySwiper'
-    >
-      <SwiperSlide>
-        <Presentation />
-      </SwiperSlide>
-      <SwiperSlide>
-        <Content />
-      </SwiperSlide>
-      <SwiperSlide>
-        <IntroductionAndObjectives />
-      </SwiperSlide>
-      <SwiperSlide>
-        <PreviousKnowledge />
-      </SwiperSlide>
-      <SwiperSlide>
-        <StructureAndMethod />
-      </SwiperSlide>
-      <SwiperSlide>
-        <Results data={data} />
-      </SwiperSlide>
-      <SwiperSlide>
-        <ConclusionsAndFutureWork />
-      </SwiperSlide>
-      <SwiperSlide>
-        <References />
-      </SwiperSlide>
-    </Swiper>
+    <ContextoPresentacion.Provider value={datos}>
+      <Swiper
+        spaceBetween={30}
+        keyboard={{ enabled: true }}
+        hashNavigation={{ watchState: true, replaceState: true }}
+        modules={[Keyboard, HashNavigation]}
+        className='presentacion'
+      >
+        {diapositivas.map((D, i) => (
+          <SwiperSlide key={i} data-hash={String(i + 1)}>
+            <D numero={i + 1} />
+          </SwiperSlide>
+        ))}
+      </Swiper>
+    </ContextoPresentacion.Provider>
   )
 }
 

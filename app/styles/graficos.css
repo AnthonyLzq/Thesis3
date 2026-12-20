@@ -1,0 +1,171 @@
+/* Gráficos y diagramas, iguales a presentacion/graficos.typ. Colores de las series validados
+   para daltonismo: 2023 #c77b16 y 2026 #a8325e. El texto va siempre en tinta. */
+
+.grafico {
+  position: relative;
+}
+
+.grafico svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.grafico svg .eje {
+  fill: var(--tinta-suave);
+  font-family: var(--fuente-texto);
+  font-size: 12px;
+}
+
+.grafico svg .rejilla {
+  stroke: var(--rejilla);
+  stroke-width: 0.75;
+}
+
+.grafico svg .referencia {
+  stroke: var(--tinta-suave);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+/* ---------------------------------------------------------------- etiqueta flotante */
+
+.etiqueta-flotante {
+  position: absolute;
+  z-index: 5;
+  transform: translate(calc(10 * var(--pt)), calc(-100% - 8 * var(--pt)));
+  padding: calc(4 * var(--pt)) calc(8 * var(--pt));
+  border: 1px solid var(--rejilla);
+  border-radius: calc(4 * var(--pt));
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.15);
+  color: var(--tinta);
+  font-size: calc(12 * var(--pt));
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- barras horizontales */
+
+.barras {
+  display: grid;
+  column-gap: calc(10 * var(--pt));
+  align-items: center;
+}
+
+.barras-fila {
+  display: contents;
+}
+
+.barras-nombre {
+  font-size: calc(14 * var(--pt));
+  text-align: right;
+}
+
+.barras-pila {
+  display: flex;
+  flex-direction: column;
+  gap: calc(2 * var(--pt));
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  gap: calc(5 * var(--pt));
+  color: var(--tinta);
+  line-height: 1;
+}
+
+.barra-relleno {
+  display: inline-block;
+  flex: none;
+  border-radius: 0 calc(3 * var(--pt)) calc(3 * var(--pt)) 0;
+}
+
+/* ---------------------------------------------------------------- arquitectura */
+
+.arquitectura {
+  display: grid;
+  grid-template-columns:
+    1fr calc(0.32 * var(--in)) 1fr calc(0.32 * var(--in)) 1fr
+    calc(0.32 * var(--in)) 1fr calc(0.32 * var(--in)) 1fr;
+  grid-template-rows: auto calc(0.42 * var(--in)) auto;
+  align-items: center;
+  justify-items: center;
+}
+
+.arquitectura-vertical {
+  grid-column: 5;
+  grid-row: 2;
+}
+
+.arquitectura-abajo {
+  grid-column: 3 / span 5;
+  grid-row: 3;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: calc(0.32 * var(--in));
+}
+
+.nodo {
+  width: 100%;
+  height: calc(1.02 * var(--in));
+  padding: calc(7 * var(--pt));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: calc(1.5 * var(--pt)) solid;
+  border-radius: calc(6 * var(--pt));
+  text-align: center;
+}
+
+.nodo-propio {
+  border-color: var(--granate);
+  background: #fff;
+}
+
+.nodo-terceros {
+  border-color: var(--gris-terceros);
+  background: #eee;
+}
+
+.nodo-rol {
+  color: var(--tinta-suave);
+  font-size: calc(12 * var(--pt));
+}
+
+.nodo-nombre {
+  font-size: calc(16 * var(--pt));
+  font-weight: bold;
+}
+
+.flecha {
+  color: var(--tinta-suave);
+  font-size: calc(22 * var(--pt));
+}
+
+.leyenda-arquitectura {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1.2em;
+  margin: calc(0.05 * var(--in)) 0 calc(0.1 * var(--in)) !important;
+  color: var(--tinta-suave);
+  font-size: calc(13 * var(--pt));
+}
+
+.leyenda-arquitectura > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+}
+
+.leyenda-caja {
+  display: inline-block;
+  width: 1.1em;
+  height: 0.8em;
+  border: calc(1.2 * var(--pt)) solid;
+  border-radius: calc(2 * var(--pt));
+}
