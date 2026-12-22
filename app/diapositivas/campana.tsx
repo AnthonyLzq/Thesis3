@@ -204,7 +204,7 @@ const Diapositiva18 = ({ numero }: Numero) => (
             alinear={['left', 'center', 'center']}
             columnas={['fr', 'auto', 'auto']}
             filas={[
-              ['No registrados aceptados como alguien (de 18)', '11', '0'],
+              ['No registrados aceptados (de 18)', '11', '0'],
               ['Registrados con otra identidad (de 9)', '2', '0'],
               ['Registrados rechazados (de 9)', '0', '1'],
               ['Parte C: el autor reconocido (de 60 pulsaciones)', '59', '58']
