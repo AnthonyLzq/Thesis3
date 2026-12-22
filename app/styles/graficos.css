@@ -124,7 +124,8 @@
 
 .nodo-propio {
   border-color: var(--granate);
-  background: #fff;
+  border-width: calc(2.5 * var(--pt));
+  background: #f6eef1;
 }
 
 .nodo-terceros {
@@ -162,10 +163,13 @@
   gap: 0.3em;
 }
 
+/* El color y el fondo salen de .nodo-propio / .nodo-terceros, que comparte con los nodos;
+   aquí solo se fija el tamaño y el grosor de la muestra. */
 .leyenda-caja {
   display: inline-block;
   width: 1.1em;
   height: 0.8em;
-  border: calc(1.2 * var(--pt)) solid;
+  border-width: calc(1.2 * var(--pt));
+  border-style: solid;
   border-radius: calc(2 * var(--pt));
 }

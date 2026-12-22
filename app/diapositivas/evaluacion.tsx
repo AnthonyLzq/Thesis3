@@ -13,6 +13,7 @@ import {
   Columnas,
   Diapositiva,
   Espacio,
+  Nota,
   Suave,
   Tabla,
   Tarjeta
@@ -78,10 +79,10 @@ const Diapositiva08 = ({ numero }: Numero) => (
         </Suave>
       </Bloque>
       <Bloque tam={16}>
-        <Tarjeta titulo='Coeficiente de identificación: 0.969'>
-          339 de 350 búsquedas declararon coincidencia. Es una proporción, no una exactitud: los
-          registros no tienen verdad de referencia, y los 11 negativos agrupan fallos de
-          adquisición y ausencias de coincidencia.
+        <Tarjeta titulo='Coeficiente de identificación'>
+          0.969 · 339 de 350 búsquedas declararon coincidencia. Es una proporción, no una
+          exactitud: los registros no tienen verdad de referencia, y los 11 negativos agrupan
+          fallos de adquisición y ausencias de coincidencia.
         </Tarjeta>
         <ul>
           <li>El tránsito resta marcas de dos relojes cuya sincronización no consta.</li>
@@ -236,6 +237,7 @@ const Diapositiva12 = ({ numero }: Numero) => (
           valor='32.4 puntos'
           etiqueta='entre el mejor grupo y el peor, al mismo nivel de seguridad'
         />
+        <Suave tam={14}>Calculados con los valores sin redondear (86.93 % y 54.55 %).</Suave>
         <ul>
           <li>Las mujeres asiáticas tienen la menor área bajo la curva en los cinco modelos.</li>
           <li>
@@ -269,11 +271,16 @@ const Diapositiva13 = ({ numero }: Numero) => (
           0.3435.
         </li>
         <li>
-          Contenedor LXC con Debian 13, Docker y Coolify 4.7.10. El cliente se adaptó a sus temas,
-          su carga JSON y su autoridad de certificación.
+          VPS: contenedor LXC con Debian 13, Docker y Coolify 4.7.10, sobre un equipo macOS de 12
+          núcleos con OrbStack. El cliente se adaptó a sus temas, su carga JSON y su autoridad de
+          certificación.
         </li>
       </ul>
     </Bloque>
+    <Nota>
+      El dispositivo llega al intermediario por un túnel TCP de Cloudflare, también un servicio de
+      terceros.
+    </Nota>
   </Diapositiva>
 )
 

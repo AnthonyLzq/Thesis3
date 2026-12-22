@@ -263,7 +263,9 @@ const BarrasProporcion: FC<{
               valor={valor}
               color={color}
               ancho={valor * ancho}
-              texto={`${fijo(valor * 100, 1)} %`}
+              // Redondeo medio hacia arriba con una décima: 0.5455 se muestra como 54.6 %,
+              // como en el guion, y no como 54.5 %, que deja toFixed por el binario.
+              texto={`${fijo(Math.round(valor * 1000) / 10, 1)} %`}
               flotante={`${nombre}: ${fijo(valor * 100, 2)} %`}
               grosor={grosor}
               tamTexto={12}

@@ -77,6 +77,7 @@ const Diapositiva15 = ({ numero }: Numero) => (
             ['S5', 'Calentamiento. C, pares 7 a 12', 'Activo']
           ]}
         />
+        <Suave>A: captura · R: envío y tránsito · B: reenvío emparejado · C: operación</Suave>
       </Bloque>
       <Bloque tam={16}>
         <ul>
@@ -93,13 +94,25 @@ const Diapositiva15 = ({ numero }: Numero) => (
   </Diapositiva>
 )
 
-const Leyenda: FC<{ corta?: boolean; titulo?: string }> = ({ corta = false, titulo }) => (
-  <p className='leyenda' style={{ fontSize: pt(13) }}>
-    <Muestra color={color2023}>{corta ? '2023' : 'Versión de 2023'}</Muestra>
-    <Muestra color={color2026}>{corta ? '2026' : 'Versión de 2026'}</Muestra>
-    {titulo ? <span className='suave'>{titulo}</span> : null}
-  </p>
-)
+// invertida: para la diapositiva 16, donde las barras de 2026 van a la izquierda.
+const Leyenda: FC<{ corta?: boolean; titulo?: string; invertida?: boolean }> = ({
+  corta = false,
+  titulo,
+  invertida = false
+}) => {
+  const orden: [Version, Version] = invertida ? [2026, 2023] : [2023, 2026]
+
+  return (
+    <p className='leyenda' style={{ fontSize: pt(13) }}>
+      {orden.map(v => (
+        <Muestra key={v} color={v === 2023 ? color2023 : color2026}>
+          {corta ? `${v}` : `Versión de ${v}`}
+        </Muestra>
+      ))}
+      {titulo ? <span className='suave'>{titulo}</span> : null}
+    </p>
+  )
+}
 
 const Diapositiva16 = ({ numero }: Numero) => {
   const { recorridoC, criterio, histograma } = useCampana()
@@ -120,7 +133,7 @@ const Diapositiva16 = ({ numero }: Numero) => {
     <Diapositiva titulo='Recorrido en operación (parte C)' numero={numero}>
       <Columnas columnas='auto 1fr' separacion={0.35}>
         <Bloque>
-          <Leyenda />
+          <Leyenda invertida />
           <GraficoEsperado>
             <HistogramaRecorrido filas={histograma} />
           </GraficoEsperado>
@@ -147,7 +160,7 @@ const Diapositiva17 = ({ numero }: Numero) => {
   const { tramosC, recorridoB } = useCampana()
 
   return (
-    <Diapositiva titulo='Dónde cambia el tiempo' numero={numero}>
+    <Diapositiva titulo='¿Dónde cambia el tiempo?' numero={numero}>
       <Columnas columnas='auto 1fr'>
         <Bloque>
           <Leyenda corta titulo='Mediana de cada tramo en la parte C (s)' />
